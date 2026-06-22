@@ -4,6 +4,17 @@
     <title>지역 내 잠재 위험요인 분석 및 예방 플랫폼</title>
 
     <style>
+        select{
+            padding: 10px;
+            font-size: 10px;
+            border-radius: 10px;
+            border: 1px solid #ccc;
+            width: 250px;
+        }
+        h1{
+            color:#333;
+            text-shadow:2px 2px 5px lightgray;
+        }
         body{
             text-align: center;
             font-family: Arial;
@@ -20,12 +31,18 @@
         }
 
         button{
-            background-color: skyblue;
-            color: white;
-            border: none;
-            padding: 10px 20px;
-            border-radius: 10px;
-            cursor: pointer;
+            background: linear-gradient(
+                45deg,
+                #4fac4f,
+                #00f2fe
+            );
+            color : white;
+            border : none;
+            padding : 12px 25px;
+            border-radius : 12px;
+            font-size: 16px;
+            cursor : pointer;
+            transition:0.3s;
         }
         
         #circleGauge{
@@ -60,6 +77,12 @@
         button:hover{
             transform:scale(1.05)
         }
+
+        #time{
+            color: gray;
+            font-size: 13px;
+        }
+
     </style>
 </head>
 <body>
@@ -94,7 +117,7 @@
     <div id="result">
         <h2 id="city">지역을 압력하세요</h2>
         <h2 id="risk">위험도 표시</h2>
-        <h3 id="score">위험점수</h3>
+        <h3>위험점수</h3>
         <div id="circleGauge">
             <span id="circleScore">-</span>
         </div>
@@ -103,8 +126,10 @@
         </div>
         <p id="danger">주요 위험요인 : -</p>
         <p id="guide">예방 수칙 : -</p>
+        <p id="aiComment">AI 분석 결과 : -</p>
         <p id="time">분석시간 : -</p>
     </div>
+
 
     <script>
         function showRisk(city,risk,danger,guide){
@@ -133,6 +158,18 @@
             document.getElementById("guide").innerText=
             "예방 수칙 : " + guide;
 
+            if (risk == "높음"){
+            aiComment = "위험도가 높으므로 예방 활동이 필요합니다.";
+            }
+            else if (risk == "보통"){
+                aiComment = "정기적인 안전 점검이 필요합니다.";
+            }
+            else{
+                aiComment = "현재는 비교적 안전한 상태입니다.";
+            }
+            document.getElementById("aiComment").innerText=
+            "AI 분석 결과 : " + aiComment;
+
             document.getElementById("time").innerText=
             "분석시간 : " + new Date().toLocaleTimeString();
 
@@ -144,23 +181,31 @@
             
 
             if(risk == "높음"){
+                document.getElementById("risk").innerText=
+                "🔴위험도 : 높음";
                 document.getElementById("risk").style.color = "red";
                 document.getElementById("result").style.backgroundColor = "lightpink";
                 document.getElementById("circleGauge").style.borderColor = "red";
                 document.getElementById("gauge").style.backgroundColor = "red";
             }
             else if(risk == "보통"){
+                document.getElementById("risk").innerText=
+                "🟠위험도 : 보통";
                 document.getElementById("risk").style.color = "orange";
                 document.getElementById("result").style.backgroundColor = "lightyellow";
                 document.getElementById("circleGauge").style.borderColor = "orange";
                 document.getElementById("gauge").style.backgroundColor = "orange";
             }
             else{
+                document.getElementById("risk").innerText=
+                "🟢위험도 : 낮음";
                 document.getElementById("risk").style.color = "green";
                 document.getElementById("result").style.backgroundColor = "lightgreen";
                 document.getElementById("circleGauge").style.borderColor = "green";
                 document.getElementById("gauge").style.backgroundColor = "green";
             }
+
+            
         }
 
         function analyzeRisk(){
@@ -222,7 +267,10 @@
             else{
                 showRisk("정보없음","-----","-----","-----")
             }
+            
         }
+
+        
 
         
 
