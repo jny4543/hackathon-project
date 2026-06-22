@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>지역 내 잠재 위험요인 분석 및 예방 플랫폼</title>
+
+    <style>
+        body{
+            text-align: center;
+            font-family: Arial;
+            background-color: #f5f5f5;
+        }
+
+        #result{
+            background-color: white;
+            width: 400px;
+            margin: 30px auto;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0px 0px 10px gray;
+        }
+
+        button{
+            background-color: skyblue;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+        
+        #circleGauge{
+            width: 150px;
+            height: 150px;
+            align-items: center;
+            border-radius: 50%;
+            border: 12px solid lightgray;
+            display: flex;
+            justify-content: center;
+            margin: 20px auto;
+            font-size: 35px;
+            font-weight: bold;
+            background: white;
+        }
+
+        #gaugeBox{
+            width: 400px;
+            height: 25px;
+            background: #ddd;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+
+        #gauge{
+            width: 0%;
+            height: 100%;
+            border-radius: 10px;
+            transition: 1s;
+        }
+
+        button:hover{
+            transform:scale(1.05)
+        }
+    </style>
+</head>
+<body>
+
+    <h1>지역 내 잠재 위험요인 분석 및 예방 플랫폼</h1>
+
+    <select id="cityInput">
+        <option>지역을 선택하세요</option>
+        <option>----------------------</option>
+        <option>강원특별자치도</option>
+        <option>경기도</option>
+        <option>경상남도</option>
+        <option>경상북도</option>
+        <option>광주광역시</option>
+        <option>대구광역시</option>
+        <option>대전광역시</option>
+        <option>부산광역시</option>
+        <option>서울특별시</option>
+        <option>세종특별자치시</option>
+        <option>인천광역시</option>
+        <option>울산광역시</option>
+        <option>전라남도</option>
+        <option>전라북도</option>
+        <option>제주특별자치도</option>
+        <option>충청남도</option>
+        <option>충청북도</option>
+        <option>-------------</option>
+    </select>
+    <br><br>
+    <button onclick="analyzeRisk()">분석하기</button>
+
+    <div id="result">
+        <h2 id="city">지역을 압력하세요</h2>
+        <h2 id="risk">위험도 표시</h2>
+        <h3 id="score">위험점수</h3>
+        <div id="circleGauge">
+            <span id="circleScore">-</span>
+        </div>
+        <div id="gaugeBox">
+            <div id="gauge"></div>
+        </div>
+        <p id="danger">주요 위험요인 : -</p>
+        <p id="guide">예방 수칙 : -</p>
+        <p id="time">분석시간 : -</p>
+    </div>
+
+    <script>
+        function showRisk(city,risk,danger,guide){
+
+            let score;
+
+            if(risk == "높음"){
+                score = Math.floor(Math.random()*21) + 80;
+            }
+            else if(risk == "보통"){
+                score = Math.floor(Math.random()*30) + 50;
+            }
+            else{
+                score = Math.floor(Math.random()*50);
+            }
+
+            document.getElementById("city").innerText=
+            "선택 지역 : " + city;
+
+            document.getElementById("risk").innerText=
+            "위험도 : " + risk;
+
+            document.getElementById("danger").innerText=
+            "주요 위험요인 : " + danger;
+
+            document.getElementById("guide").innerText=
+            "예방 수칙 : " + guide;
+
+            document.getElementById("time").innerText=
+            "분석시간 : " + new Date().toLocaleTimeString();
+
+            document.getElementById("gauge").style.width=
+            score + "%";
+
+            document.getElementById("circleScore").innerText=
+            score + "점";
+            
+
+            if(risk == "높음"){
+                document.getElementById("risk").style.color = "red";
+                document.getElementById("result").style.backgroundColor = "lightpink";
+                document.getElementById("circleGauge").style.borderColor = "red";
+                document.getElementById("gauge").style.backgroundColor = "red";
+            }
+            else if(risk == "보통"){
+                document.getElementById("risk").style.color = "orange";
+                document.getElementById("result").style.backgroundColor = "lightyellow";
+                document.getElementById("circleGauge").style.borderColor = "orange";
+                document.getElementById("gauge").style.backgroundColor = "orange";
+            }
+            else{
+                document.getElementById("risk").style.color = "green";
+                document.getElementById("result").style.backgroundColor = "lightgreen";
+                document.getElementById("circleGauge").style.borderColor = "green";
+                document.getElementById("gauge").style.backgroundColor = "green";
+            }
+        }
+
+        function analyzeRisk(){
+
+            let city = 
+            document.getElementById("cityInput").value;
+
+            if(city == "강원특별자치도"){
+                showRisk(city,"높음","산불 위험","산림 인근 화기 사용 금지");
+            }
+            else if(city == "경기도"){
+                showRisk(city,"높음","교통사고 및 화재 위험","안전운전 및 화기 사용 주의");
+            }
+            else if(city == "경상남도"){
+                showRisk(city,"보통","태풍 위험","기산정보 확인");
+            }
+            else if(city == "경상북도"){
+                showRisk(city,"높음","산불 위험","산림 보호 수칙 준수");
+            }
+            else if(city == "광주광역시"){
+                showRisk(city,"낮음","생활 안전사고","기본 안전수칙 준수");
+            }
+            else if(city == "대구광역시"){
+                showRisk(city,"보통","폭염 위험","충분한 수분 섭취");
+            }
+            else if(city == "대전광역시"){
+                showRisk(city,"낮음","생활 안전사고","기본 안전수칙 준수");
+            }
+            else if(city == "부산광역시"){
+                showRisk(city,"보통","해안가 안전사고 주의","해안가 출입 주의");
+            }
+            else if(city == "서울특별시"){
+                showRisk(city,"높음","교통사고 및 화재 위험","인구밀집지역 주의");
+            }
+            else if(city == "세종특별자치시"){
+                showRisk(city,"낮음","생활 안전사고","기본 안전수칙 준수");
+            }
+            else if(city == "인천광역시"){
+                showRisk(city,"보통","교통사고 주의","안전 운전");
+            }
+            else if(city == "울산광역시"){
+                showRisk(city,"높음","산업시설 화재 주의","산업 안전수칙 준수");
+            }
+            else if(city == "전라남도"){
+                showRisk(city,"보통","태풍 및 침수 위험","기상전보 확인");
+            }
+            else if(city == "전라북도"){
+                showRisk(city,"낮음","생활안전사고","기본 안전수칙 준수");
+            }
+            else if(city == "제주특별자치도"){
+                showRisk(city,"보통","강풍 및 태풍 위험","외출 시 주의");
+            }
+            else if(city == "충청남도"){
+                showRisk(city,"보통","해안가 안전사고 주의","해안가 주의");
+            }
+            else if(city == "충청북도"){
+                showRisk(city,"보통","산불 및 교통사고 주의","안전운전");
+            }
+            else{
+                showRisk("정보없음","-----","-----","-----")
+            }
+        }
+
+        
+
+    </script>
+</body>
+</html>
